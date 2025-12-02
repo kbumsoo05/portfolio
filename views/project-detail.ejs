@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <a href="/projects" class="btn" style="margin-bottom: 2rem;">&larr; Back to Projects</a>
+
+        <h1>
+            <%= project.title %>
+        </h1>
+        <p class="card-meta">
+            <%= project.tech_stack %>
+        </p>
+
+        <div style="margin: 2rem 0;">
+            <p>
+                <%= project.summary %>
+            </p>
+        </div>
+
+        <% if (project.repo_url || project.live_url) { %>
+            <div style="margin-bottom: 2rem;">
+                <% if (project.repo_url) { %>
+                    <a href="<%= project.repo_url %>" class="btn" target="_blank">View Code</a>
+                    <% } %>
+                        <% if (project.live_url) { %>
+                            <a href="<%= project.live_url %>" class="btn" target="_blank">Live Demo</a>
+                            <% } %>
+            </div>
+            <% } %>
+
+                <% if (images.length> 0) { %>
+                    <h2 class="section-title">Gallery</h2>
+                    <div class="grid">
+                        <% images.forEach(image=> { %>
+                            <div class="card">
+                                <img src="<%= image.image_url %>" alt="<%= image.caption %>"
+                                    style="width: 100%; height: auto; display: block;">
+                                <% if (image.caption) { %>
+                                    <div class="card-content">
+                                        <p>
+                                            <%= image.caption %>
+                                        </p>
+                                    </div>
+                                    <% } %>
+                            </div>
+                            <% }); %>
+                    </div>
+                    <% } %>
+    </section>
+
+    <%- include('partials/footer') %>

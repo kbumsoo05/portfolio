@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <h2 class="section-title">My Projects</h2>
+        <div class="grid">
+            <% projects.forEach(project=> { %>
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <%= project.title %>
+                        </h3>
+                        <p class="card-meta">
+                            <%= project.tech_stack %>
+                        </p>
+                        <p>
+                            <%= project.summary %>
+                        </p>
+                        <br>
+                        <a href="/projects/<%= project.project_id %>" class="btn">View Details</a>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
